@@ -32,10 +32,14 @@ export function resumePDFDefinition(cv:CVContent,lang:Lang,snapshot:HHSnapshot|n
  return {pageSize:'A4',pageMargins:[38,36,38,38],info:{title:cv.name+' — CV',author:cv.name},defaultStyle:{font:'Roboto',fontSize:10,lineHeight:1.25,color:'#20332c'},styles:{name:{fontSize:24,bold:true,margin:[0,0,0,8]},role:{fontSize:13,margin:[0,0,0,10]},section:{fontSize:14,bold:true,margin:[0,17,0,9]},link:{color:'#245b91',fontSize:10}},content};
 }
 
-/** Generates a real, local PDF; no print dialog, popup or external conversion service. */
-export async function downloadResumePDF(cv:CVContent,lang:Lang,snapshot:HHSnapshot|null):Promise<void>{
+export async function downloadPDF(definition:unknown, filename:string):Promise<void>{
  const [{default:pdfMake},{default:fonts}]=await Promise.all([import('pdfmake/build/pdfmake'),import('pdfmake/build/vfs_fonts')]);
  pdfMake.addVirtualFileSystem(fonts);
+ await pdfMake.createPdf(definition).download(filename);
+}
+
+/** Generates a real, local PDF; no print dialog, popup or external conversion service. */
+export async function downloadResumePDF(cv:CVContent,lang:Lang,snapshot:HHSnapshot|null):Promise<void>{
  let portrait:string|undefined;
  try{
   const response=await fetch('/profile.jpg',{cache:'force-cache'});
@@ -44,5 +48,5 @@ export async function downloadResumePDF(cv:CVContent,lang:Lang,snapshot:HHSnapsh
    if(blob.size<3000000)portrait=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(blob);});
   }
  }catch{/* The complete text PDF remains available if the public photo is offline. */}
- await pdfMake.createPdf(resumePDFDefinition(cv,lang,snapshot,portrait)).download(`Vladislav_Vasilenko_CV_${lang.toUpperCase()}.pdf`);
+ await downloadPDF(resumePDFDefinition(cv,lang,snapshot,portrait),`Vladislav_Vasilenko_CV_${lang.toUpperCase()}.pdf`);
 }

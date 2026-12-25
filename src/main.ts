@@ -1,6 +1,7 @@
 import {initializePWA} from './features/pwa';
 import './style.css';
 import './printResume.css';
+import './roleResume.css';
 import './styles/introMobile.css';
 import {setLang,loadContent,type Lang} from './i18n';
 import {loadHHSnapshot,applyHHSnapshot,localizeHHSnapshot,validateSnapshot,type HHSnapshot} from './features/hhExperience';
@@ -11,10 +12,12 @@ import {exportMarkdown} from './export';
 import {portfolioLanguage} from './features/locale';
 import {watchIntroPower} from './features/introPower';
 import {renderPrintResume} from './features/printResume';
+import {printRole, roleResume, renderRoleResume} from './features/roleResume';
 import {printResumeURL} from './features/resumeLinks';
 
 const query=new URLSearchParams(location.search);
-let language:Lang=portfolioLanguage(location.href,navigator.languages);
+const role=printRole(query);
+const language:Lang=role?'en':portfolioLanguage(location.href,navigator.languages);
 let focus=query.get('tech')||'all';
 let style=presentationStyle(query.get('style'));
 let snapshot:HHSnapshot|null=null;
@@ -27,7 +30,8 @@ function renderPage():void{
  setLang(language);document.documentElement.classList.add('minimal-mode');
  // Focus changes emphasis, never the source wording or work history.
  const pageSnapshot=localizeHHSnapshot(snapshot,language);
- const cv=applyHHSnapshot(loadContent(language,'vision'),pageSnapshot,language);
+ const base=loadContent(language,'vision');
+ const cv=role?base:applyHHSnapshot(base,pageSnapshot,language);
  const introName=document.querySelector<HTMLElement>('.latent-intro-name');
  if(introName)introName.textContent=language==='ru'?'Владислав Василенко':'Vladislav Vasilenko';
  const introLabel=document.querySelector<HTMLElement>('[data-intro-action]');
@@ -44,7 +48,9 @@ function renderPage():void{
  const root=document.querySelector<HTMLDivElement>('#app')!;
  if(printView){
   document.documentElement.classList.add('print-resume-mode');
-  root.innerHTML=renderPrintResume(cv,language,pageSnapshot);
+  const tailored=role && roleResume(role,cv);
+  if(tailored)document.title=tailored.name+' — '+tailored.title;
+  root.innerHTML=tailored?renderRoleResume(tailored):renderPrintResume(cv,language,pageSnapshot);
   const printButton=root.querySelector<HTMLButtonElement>('[data-print-document]')!;
   const pdfButton=root.querySelector<HTMLButtonElement>('[data-download-resume]')!;
   const status=root.querySelector<HTMLElement>('[data-pdf-status]')!;
@@ -52,8 +58,11 @@ function renderPage():void{
    printButton.disabled=true;pdfButton.disabled=true;status.hidden=false;
    status.textContent=language==='ru'?'Подготавливаем PDF…':'Preparing PDF…';
    try{
-    const {downloadResumePDF}=await import('./features/resumePdf');
-    await downloadResumePDF(cv,language,pageSnapshot);
+    const {downloadResumePDF,downloadPDF}=await import('./features/resumePdf');
+    if(tailored){
+     const {rolePDFDefinition}=await import('./features/roleResumePdf');
+     await downloadPDF(rolePDFDefinition(tailored),tailored.filename);
+    }else await downloadResumePDF(cv,language,pageSnapshot);
     status.textContent=language==='ru'?'PDF подготовлен. Если открыт предпросмотр, сохраните файл через «Поделиться».':'PDF prepared. If a preview opened, use Share to save the file.';
    }catch{
     status.textContent=language==='ru'?'PDF не удалось подготовить. Проверьте подключение и повторите; печатная версия остаётся доступна.':'Could not prepare the PDF. Check the connection and retry; the print document remains available.';
@@ -106,4 +115,4 @@ if(intro){
   if(play)play.onclick=()=>{void scene.then(controller=>controller?.play());};
  }
 }
-void loadHHSnapshot().then(value=>{if(value){snapshot=value;renderPage();}});
+if(!role)void loadHHSnapshot().then(value=>{if(value){snapshot=value;renderPage();}});

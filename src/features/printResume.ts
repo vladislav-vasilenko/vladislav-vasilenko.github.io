@@ -8,18 +8,24 @@ function blocks(value: string): string {
  const text=value.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'$1 ($2)').replace(/(\*\*|__)(.*?)\1/g,'$2');
  return text.split(/\n\s*\n/).filter(v=>v.trim()).map(paragraph=>'<p>'+e(paragraph.trim()).replace(/\n/g,'<br>')+'</p>').join('');
 }
-export function renderPrintResume(cv:CVContent, lang:Lang, snapshot:HHSnapshot|null):string {
+export function printToolbar(lang:Lang, englishOnly=false):string {
  const ru=lang==='ru';
  const back=new URL(location.href);back.searchParams.delete('print');back.searchParams.set('resumeView','true');
+ if(englishOnly){back.searchParams.delete('role');back.searchParams.set('lang','en');}
  const english=new URL(location.href);english.pathname='/';english.searchParams.set('lang','en');
  const russian=new URL(location.href);russian.pathname='/ru/';russian.searchParams.delete('lang');
+ return `<nav class="print-toolbar" aria-label="${ru?'Управление печатью':'Print controls'}"><a href="${e(back.href)}">${directionArrow('left')} ${ru?'К портфолио':'Portfolio'}</a><a href="${e(introURL(location.href,lang))}" aria-label="${ru?'Показать Intro-анимацию':'Show Intro animation'}">${directionArrow('up')} Intro</a>${englishOnly?'':`<span><a href="${e(english.href)}" hreflang="en">EN</a> / <a href="${e(russian.href)}" hreflang="ru">RU</a></span>`}<button type="button" data-print-document>${ru?'Печать':'Print'}</button><button type="button" data-download-resume>${ru?'Сохранить PDF':'Save PDF'}</button></nav>
+ <p class="print-export-status" data-pdf-status role="status" hidden></p>`;
+}
+
+export function renderPrintResume(cv:CVContent, lang:Lang, snapshot:HHSnapshot|null):string {
+ const ru=lang==='ru';
  const about=snapshot?.about?.translations?.[lang]||snapshot?.about?.text||cv.aboutMd;
  const source=snapshot?.source.url;
  const pending=!!snapshot&&snapshot.source.language!==lang;
  const aboutPending=!!snapshot?.about&&snapshot.about.language!==lang&&!snapshot.about.translations?.[lang];
  const contact=[cv.contact.location,cv.contact.relocation].filter(Boolean);
- return `<nav class="print-toolbar" aria-label="${ru?'Управление печатью':'Print controls'}"><a href="${e(back.href)}">${directionArrow('left')} ${ru?'К портфолио':'Portfolio'}</a><a href="${e(introURL(location.href,lang))}" aria-label="${ru?'Показать Intro-анимацию':'Show Intro animation'}">${directionArrow('up')} Intro</a><span><a href="${e(english.href)}" hreflang="en">EN</a> / <a href="${e(russian.href)}" hreflang="ru">RU</a></span><button type="button" data-print-document>${ru?'Печать':'Print'}</button><button type="button" data-download-resume>${ru?'Сохранить PDF':'Save PDF'}</button></nav>
- <p class="print-export-status" data-pdf-status role="status" hidden></p>
+ return `${printToolbar(lang)}
  <main class="print-resume">
  <header class="print-resume-header"><div><h1>${e(cv.name)}</h1><h2>${e(titleText(cv.title))}</h2>
  <p><a href="mailto:${e(cv.contact.email)}">${e(cv.contact.email)}</a></p>

@@ -1,0 +1,133 @@
+{
+  "filename": "Vladislav_Vasilenko_Software_Engineer_Weta_Workshop.pdf",
+  "title": "Software Engineer | C++ · Python · Real-Time Systems · AI",
+  "educationYears": ["2014", "2024"],
+  "relocation": "Open to relocation to Wellington, New Zealand",
+  "summary": "I’ve spent over 12 years building software, from C++ timing systems for GPS hardware to Python services for real-time voice interaction. I enjoy writing and debugging code on the device, tracing problems from incoming data to what users see and hear. At Wētā Workshop, I’d like to work with animators and engineers on animatronics, combining robotics and motion control to bring physical characters to life.",
+  "skills": {
+    "Systems programming": "C/C++, Qt, Linux CLI, GNU Autotools, cross-compilation",
+    "Hardware integration": "GPS/NTP time synchronisation, UDP, NMEA, Tizen wearables",
+    "Software engineering": "Python, Git, Docker, pytest, debugging, profiling, CI/CD (GitHub Actions)",
+    "Real-time applications": "WebRTC, Server-Sent Events, Next.js, Swift, UIKit",
+    "Graphics and AR": "OpenGL, WebGL, Metal, shaders, ARKit, Core ML",
+    "AI and machine learning": "PyTorch, computer vision, AI agents, generative audio and video",
+    "Applied mathematics": "Linear algebra, calculus, numerical methods, probability and statistics"
+  },
+  "highlights": [
+    "Achieved 1 μs time-transfer accuracy at VIOFS with C++/Qt software linking GPS receivers to Linux hosts.",
+    "Connected live audio, AI agents and a browser interface for a low-latency voice assistant at Severstal.",
+    "Built augmented reality apps with ARKit and prototyped human pose recognition on iOS with Core ML.",
+    "Ported Kandinsky 6 to Apple Silicon and verified its video and audio output against Diffusers."
+  ],
+  "recent": [
+    {
+      "company": "Independent Generative AI Researcher / Open-Source Contributor",
+      "role": "Research Engineer / ML Engineer (Generative Models, Distributed Training)",
+      "period": "Dec 2025 – Present",
+      "bullets": [
+        "Built Python and PyTorch tools for numerical simulation and physics visualisation. Checked numerical methods against analytical solutions with pytest.",
+        "Profiled performance in reproducible tests, measuring throughput, time per step and peak memory use."
+      ]
+    },
+    {
+      "company": "Severstal",
+      "role": "Lead ML Engineer: LLM and Agent Systems (4-month project contract)",
+      "period": "Sep 2025 – Dec 2025",
+      "bullets": [
+        "Developed a Python backend for a multi-agent voice assistant, separating task planning from execution.",
+        "Streamed audio over WebRTC and used Server-Sent Events to keep the Next.js interface in sync with the assistant’s state during conversations."
+      ]
+    },
+    {
+      "company": "Mobile TeleSystems (MTS)",
+      "role": "Senior Python Developer / ML Engineer – LLM Applications",
+      "period": "Sep 2024 – Aug 2025",
+      "bullets": [
+        "Integrated Python services with Next.js using FastAPI and automated response checks with Pydantic.",
+        "Combined Whisper speech recognition with Pyannote speaker diarisation for meeting transcripts."
+      ]
+    },
+    {
+      "company": "Recharge.City",
+      "role": "Machine Learning Research Engineer",
+      "period": "Jun 2023 – Sep 2024",
+      "bullets": [
+        "Built experimental software for speech and sound synthesis with Bark, Jukebox and MusicGen.",
+        "Processed audio with EnCodec and trained a PyTorch model to generate sequences of audio tokens."
+      ]
+    }
+  ],
+  "earlier": [
+    {
+      "company": "B2B Technologies & Marketing (B2B TIM LLC)",
+      "role": "Product Owner / Senior Product Manager",
+      "period": "Jun 2022 – Jun 2023",
+      "bullets": ["Maintained API and UML specifications and coordinated iOS and Android releases in a Scrum team."]
+    },
+    {
+      "company": "Bortnik Foundation",
+      "role": "Machine Learning / Deep Learning Engineer",
+      "period": "Mar 2021 – Mar 2022",
+      "bullets": ["Tested speech synthesis and voice cloning models in PyTorch, leading to a patent application."]
+    },
+    {
+      "company": "Atominvest",
+      "role": "Lead iOS Software Engineer",
+      "period": "May 2019 – Feb 2021",
+      "bullets": ["Built and released a document management app in Swift using UIKit, Realm and RxSwift."]
+    },
+    {
+      "company": "Upwork (freelance projects)",
+      "role": "Machine Learning Engineer / iOS Software Engineer",
+      "period": "Sep 2018 – Apr 2019",
+      "bullets": [
+        "Trained neural networks on public datasets and converted them to Core ML for on-device pose recognition.",
+        "Implemented dynamic loading of reference images in ARKit apps."
+      ]
+    },
+    {
+      "company": "Swift Gift (Polemur Ltd., UK London)",
+      "role": "Lead iOS Application Developer",
+      "period": "Oct 2016 – Aug 2018",
+      "bullets": ["Released the iOS app in the UK, US and Europe and ran A/B tests on user interactions."]
+    },
+    {
+      "company": "Rambler DS",
+      "role": "iOS Software Engineer",
+      "period": "Apr 2016 – Sep 2016",
+      "bullets": ["Implemented a dynamic news feed with local caching in Core Data and helped integrate Apple Pay."]
+    },
+    {
+      "company": "Anywayanyday",
+      "role": "Junior Mobile Application Developer (C++/Tizen and Objective-C/iOS)",
+      "period": "Aug 2014 – Mar 2015",
+      "bullets": ["Developed C++ apps for Tizen phones and Samsung Gear smartwatches, alongside iOS booking features."]
+    },
+    {
+      "company": "Institute of Fiber-Optic Communication Systems (VIOFS), Moscow",
+      "role": "C++ / Qt Systems Software Engineer (GPS/NTP Time Synchronisation)",
+      "period": "Feb 2011 – Aug 2014",
+      "bullets": [
+        "Built a client–server application to transfer GPS time over UDP. Parsed NMEA messages with ANTLR and implemented the operator interface in Qt 4.",
+        "Used GNU Autotools for cross-compilation and built Linux RPMs and Windows MSI installers."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Kandinsky 6 MLX – Generative Video on Apple Silicon",
+      "url": "https://github.com/vladislav-vasilenko/kandinsky6-mlx",
+      "bullets": [
+        "Ported the video model, audio decoder and samplers to MLX for synchronised audio and video.",
+        "Validated outputs against Diffusers across four seeds. The PiFlow scheduler matched bit for bit.",
+        "Benchmarked Lite-5s on an M3 Max. MLX ran about 10–12% faster than Torch MPS at 50 steps.",
+        "Reduced peak memory to 7.8 GiB for a 432 × 256 clip by disabling the MLX cache, at the cost of speed."
+      ]
+    },
+    {
+      "name": "Generative AI Research",
+      "url": "https://github.com/vladislav-vasilenko/generative-ai-research",
+      "bullets": ["Automated numerical checks and generated physics animations from differential equation simulations."]
+    }
+  ]
+}

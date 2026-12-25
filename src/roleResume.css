@@ -1,0 +1,45 @@
+.role-resume {
+  --ink: #142938;
+  --accent: #165d74;
+  background: #f1f2f4;
+  color: #202e37;
+  font: 10.5pt/1.32 Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+}
+.role-resume .role-page {
+  box-sizing: border-box;
+  max-width: 210mm;
+  margin: 0 auto 20px;
+  padding: 14mm 15mm;
+  background: white;
+  box-shadow: 0 3px 24px #00000012;
+}
+.role-resume :is(h1,h2,h3,p,ul) { margin: 0; }
+.role-resume h1 { font-size: 24pt; color: var(--ink); line-height: 1.15; }
+.role-resume .role-title { font-size: 13pt; margin: 3pt 0 5pt; color: var(--accent); }
+.role-resume header { border-bottom: 1px solid #a5bdc6; padding-bottom: 9pt; }
+.role-resume .role-summary { margin: 8pt 0; line-height: 1.4; }
+.role-resume a { color: var(--accent); text-underline-offset: 2px; }
+.role-resume h2 { color: var(--accent); font-size: 13pt; margin: 10pt 0 5pt; }
+.role-resume h2:first-child { margin-top: 0; }
+.role-resume h3 { display: flex; flex-wrap: wrap; justify-content: space-between; color: var(--ink); font-size: 11pt; }
+.role-resume h3 span { font-size: 10pt; font-weight: normal; color: #445867; }
+.role-resume .role-position { color: #344f60; }
+.role-resume article + article { margin-top: 9pt; }
+.role-resume ul { padding-left: 1.25em; }
+.role-resume li::marker { color: var(--accent); }
+@media screen and (max-width: 750px) {
+  .role-resume { font-size: 15px; line-height: 1.45; }
+  .role-resume .role-page { padding: 24px 20px; margin-bottom: 0; box-shadow: none; }
+  .role-resume header p { text-wrap: balance; }
+  .role-resume h3 { display: block; font-size: 16px; }
+  .role-resume h3 span { display: block; }
+  .role-resume article + article { margin-top: 16px; }
+}
+@media print {
+  .role-resume { background: white; }
+  .role-resume .role-page { max-width: none; padding: 0; margin: 0; box-shadow: none; }
+  .role-resume .role-page + .role-page { break-before: page; }
+  .role-resume article { break-inside: avoid; }
+  .role-resume h2 { break-after: avoid; }
+}
