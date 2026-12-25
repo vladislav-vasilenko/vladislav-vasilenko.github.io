@@ -91,7 +91,18 @@ function renderPage():void{
  root.querySelector<HTMLButtonElement>('[data-export="markdown"]')?.addEventListener('click',()=>exportMarkdown(cv));
  initializePWA();
 }
-renderPage();
+if(!resumeOnly && query.get('portfolio')==='animatronics'){
+ document.documentElement.lang='en';
+ document.documentElement.className='motion-portfolio';
+ document.body.replaceChildren();
+ void import('./animatronics/page').catch(()=>{
+  const retry=document.createElement('a');
+  retry.href=location.href;
+  retry.textContent='Portfolio could not load. Retry';
+  document.body.append(retry);
+ });
+}else{
+ renderPage();
 // The intro is static HTML (no layout shift); its three.js bundle loads lazily so the CV paints first.
 const intro=document.getElementById('latent-intro');
 if(intro){
@@ -116,3 +127,4 @@ if(intro){
  }
 }
 if(!role)void loadHHSnapshot().then(value=>{if(value){snapshot=value;renderPage();}});
+}
