@@ -1,0 +1,36 @@
+{
+  "title": "Senior ML Engineer · Генерация изображений и видео",
+  "filename": "Vladislav_Vasilenko_Generative_AI.pdf",
+  "summary": "video-intro",
+  "skills": {
+    "Модели": "Python, PyTorch, MLX, Diffusers, DiT, VAE, DDPM, Flow Matching",
+    "Инференс": "Apple Silicon, MPS, BF16, профилирование памяти и времени, pytest",
+    "Сервисы": "FastAPI, Docker, OpenAI Agents SDK, LangGraph, MCP, RAG"
+  },
+  "highlightTitle": "Оптимизация инференса Kandinsky 6 Lite · с октября 2026",
+  "highlights": "video-optimization",
+  "extraLinks": [
+    {
+      "label": "kandinsky6-mlx",
+      "url": "https://github.com/vladislav-vasilenko/kandinsky6-mlx"
+    },
+    {
+      "label": "Метрики",
+      "url": "https://github.com/vladislav-vasilenko/kandinsky6-mlx/blob/main/reports/09-pipeline-t2v-mvp.json"
+    }
+  ],
+  "recent": [
+    "severstal-vision",
+    "mts-vision"
+  ],
+  "earlier": [
+    "recharge",
+    "b2b",
+    "bortnik",
+    "atominvest"
+  ],
+  "projects": [
+    "bani",
+    "generative-labs"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "jobs": {
+    "severstal": {
+      "company": "Северсталь",
+      "role": "Ведущий ML-инженер · Голосовой ассистент, проектная работа",
+      "period": "Сентябрь — декабрь 2025"
+    },
+    "mts": {
+      "company": "МТС Ads",
+      "role": "Senior Python Developer / ML Engineer · Работодатель — GlowByte Consulting",
+      "period": "Сентябрь 2024 — август 2025"
+    },
+    "recharge": {
+      "company": "Recharge.City",
+      "role": "Machine Learning Research Engineer · Генерация аудио",
+      "period": "Июнь 2023 — сентябрь 2024"
+    },
+    "b2b": {
+      "company": "Б2Б Технологии и Маркетинг · B2Broker",
+      "role": "Product Owner / Senior Product Manager",
+      "period": "Июнь 2022 — июнь 2023"
+    },
+    "bortnik": {
+      "company": "Фонд Бортника",
+      "role": "ML / Deep Learning инженер · Синтез речи",
+      "period": "Март 2021 — март 2022"
+    },
+    "atominvest": {
+      "company": "Atominvest",
+      "role": "Ведущий iOS-разработчик",
+      "period": "Май 2019 — февраль 2021"
+    }
+  },
+  "projects": {
+    "generative-labs": {
+      "name": "Диффузионные модели и Flow Matching · PyTorch",
+      "url": "https://github.com/vladislav-vasilenko/generative-ai-research"
+    },
+    "bani": {
+      "name": "BaniBaniBot · Генерация изображений в Telegram",
+      "url": "https://t.me/banibanibot"
+    },
+    "transformer": {
+      "name": "Transformer и распределённое обучение · PyTorch",
+      "url": "https://github.com/vladislav-vasilenko/modern_nlp_labs"
+    },
+    "kandinsky-short": {
+      "name": "Kandinsky 6 Lite · Независимый порт на Apple Silicon",
+      "url": "https://github.com/vladislav-vasilenko/kandinsky6-mlx"
+    },
+    "inference": {
+      "name": "Сравнение vLLM и SGLang · октябрь 2026",
+      "url": ""
+    },
+    "cv-vision": {
+      "name": "Мультимодальное обучение · 14 лабораторных работ по Kandinsky 6",
+      "url": "https://github.com/vladislav-vasilenko/generative-ai-research/blob/main/kandinsky-6/reports/COMPONENT_VALIDATION.md"
+    },
+    "cv-image": {
+      "name": "Изображение и текст на входе модели · Kandinsky 6 Lite",
+      "url": "https://github.com/vladislav-vasilenko/kandinsky6-mlx/blob/main/reports/12-i2v.json"
+    },
+    "gpu-lab": {
+      "name": "CUDA C++ · лабораторные работы по программированию GPU",
+      "url": ""
+    }
+  }
+}

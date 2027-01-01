@@ -1,0 +1,32 @@
+{
+  "title": "Senior ML Engineer · Inference Optimization",
+  "filename": "Vladislav_Vasilenko_Inference_Optimization.pdf",
+  "summary": "ml-intro",
+  "skills": {
+    "Инференс": "vLLM, SGLang, PyTorch, MLX, KV-кэш, TTFT, профилирование памяти",
+    "Модели": "Transformers, DiT, VAE, Whisper, pyannote.audio, Llama 3, SFT",
+    "Разработка": "Python, FastAPI, Pydantic, Docker, pytest, CUDA C++ (учебные проекты)"
+  },
+  "highlightTitle": "Стенд для сравнения vLLM и SGLang · октябрь 2026",
+  "highlights": "ml-focus",
+  "extraLinks": [
+    {
+      "label": "Код kandinsky6-mlx",
+      "url": "https://github.com/vladislav-vasilenko/kandinsky6-mlx"
+    }
+  ],
+  "recent": [
+    "severstal-ml",
+    "mts-ml"
+  ],
+  "earlier": [
+    "recharge",
+    "b2b",
+    "bortnik",
+    "atominvest"
+  ],
+  "projects": [
+    "kandinsky-short",
+    "gpu-lab"
+  ]
+}

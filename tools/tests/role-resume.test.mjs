@@ -64,3 +64,45 @@ test('Save PDF renders two A4 pages without an image or the print toolbar', asyn
   const buffer = await pdf.createPdf(definition).getBuffer();
   assert.equal((buffer.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,2);
 });
+
+const {assembleRole}=load('roleBlocks');
+const {roleNavigation,specializations}=load('roleMenu');
+const ru=require('../../content/ru/cv.json');
+const entries=require('../../content/roles/ru/entries.json');
+const blockDir=new URL('../../content/roles/ru/blocks/',import.meta.url);
+const blocks=Object.fromEntries(fs.readdirSync(blockDir).filter(name=>name.endsWith('.md')).map(name=>[
+  '/content/roles/ru/blocks/'+name,fs.readFileSync(new URL(name,blockDir),'utf8'),
+]));
+
+test('both language menus link to the four public Russian versions',()=>{
+  const keys=['generative-ai','inference','vision-data','agents'];
+  assert.deepEqual(Array.from(specializations,item=>item.id),keys);
+  for(const lang of ['en','ru']){
+    const menu=roleNavigation(lang);
+    for(const id of keys)assert.ok(menu.includes('/?print=true&amp;role='+id+'"'));
+  }
+  const recipe=require('../../content/roles/ru/agents.json');
+  assert.throws(()=>assembleRole(recipe,entries,{}),/Missing resume block/);
+  assert.throws(()=>assembleRole({...recipe,extraLinks:[{url:'javascript:abc'}]},entries,blocks),/Invalid resume link/);
+});
+
+for(const item of specializations)test('printable two-page specialization '+item.id,async()=>{
+  const recipe=require('../../content/roles/ru/'+item.id+'.json');
+  const doc=roleResume(assembleRole(recipe,entries,blocks),ru);
+  const html=renderRoleResume(doc);
+  assert.match(html,/lang="ru"/);
+  assert.match(html,/Печать/);
+  assert.match(html,/Сохранить PDF/);
+  assert.match(html,/МТС Ads/);
+  assert.match(html,/GlowByte Consulting/);
+  assert.doesNotMatch(html,/127\.0\.0\.1|localhost|hh\.ru\/vacancy|file:\/\/|ru\.local/);
+  const definition=rolePDFDefinition(doc);
+  const data=JSON.stringify(definition);
+  for(const job of doc.recent)for(const text of job.bullets)assert.ok(data.includes(text));
+  assert.ok(data.includes(doc.title));
+  for(const project of doc.projects)assert.ok(data.includes(project.name));
+  const pdf=require('pdfmake/build/pdfmake');
+  pdf.addVirtualFileSystem(require('pdfmake/build/vfs_fonts'));
+  const output=await pdf.createPdf(definition).getBuffer();
+  assert.equal((output.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,2);
+});

@@ -28,6 +28,9 @@
 .role-resume article + article { margin-top: 9pt; }
 .role-resume ul { padding-left: 1.25em; }
 .role-resume li::marker { color: var(--accent); }
+.role-resume:where([lang="ru"]) { font-size: 11pt; line-height: 1.36; }
+.role-resume[lang="ru"] header p:last-child { font-size: 10.5pt; }
+.role-resume[lang="ru"] li + li { margin-top: 2pt; }
 @media screen and (max-width: 750px) {
   .role-resume { font-size: 15px; line-height: 1.45; }
   .role-resume .role-page { padding: 24px 20px; margin-bottom: 0; box-shadow: none; }
@@ -43,3 +46,33 @@
   .role-resume article { break-inside: avoid; }
   .role-resume h2 { break-after: avoid; }
 }
+
+.print-toolbar .role-picker {
+  min-height: 42px;
+  max-width: 100%;
+  padding: 8px;
+  font: inherit;
+  background: white;
+  border: 1px solid #cad2da;
+  border-radius: 7px;
+  color: #233c54;
+}
+
+.role-navigation {
+  margin: 0 0 26px;
+  padding: 14px 0 17px;
+  border-block: 1px solid var(--line);
+  font-size: 14px;
+}
+.role-navigation strong { display: block; font-size: 13px; margin-bottom: 8px; }
+.role-navigation > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 18px; }
+.role-navigation a { display: flex; align-items: baseline; gap: 7px; color: var(--accent); }
+.role-navigation a::before { content: '↗'; font-size: 13px; }
+.print-toolbar:has(.role-picker) { gap: 10px; }
+.print-toolbar .role-picker { flex: 1; min-width: 185px; text-overflow: ellipsis; }
+@media screen and (max-width: 620px) {
+  .role-navigation > div { grid-template-columns: 1fr; gap: 5px; }
+  .role-navigation a { padding-block: 3px; }
+  .print-toolbar .role-picker { order: 2; flex: 0 1 100%; }
+}
+@media print { .role-navigation { display: none; } }

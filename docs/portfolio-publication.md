@@ -16,6 +16,14 @@ Resume → **Портфолио · введение, опыт HH и GitHub** →
 - Vacancy examples are a separate opt-in: up to 25 of the newest open vacancies per chart category and market, as a title, employer, short excerpt and category tags. They omit links, contacts and fit scores, and exclude vacancies the owner applied to or marked. The list shrinks automatically if the public file would get too large. The same setting publishes counts for the 40 largest employers in each market, which drive an employer filter. That filter narrows the flow chart and examples only; the map stays per market, so CV similarity is never published per company.
 - Market charts show an observed sample, grouped cosine coordinates rounded to 0.01 and category/completeness totals. The public alluvial diagram shows sample composition, not the personal application funnel. No vacancy/employer identifiers, CRM, raw quotations or detailed fit scores are published.
 
+## Public resume specializations
+
+The overview and full CV link to four Russian two-page resumes. Direct links use `/?print=true&role=` with one of `generative-ai`, `inference`, `vision-data` or `agents`. The controls offer the main CV and the four specializations. A recruiter opening one of these links sees the selected specialization immediately. The separate English animatronics link keeps its own controls.
+
+The four approved recipes in `content/roles/ru/` select paragraphs and bullet lists in `blocks/`. For a job, the first part of the block name identifies the shared entry in `entries.json`. The Russian profile supplies the name, existing public contact, languages and education. HH updates apply to the main resume only. Both the browser print view and the local PDF download use the same selected content.
+
+Review the two A4 pages in both export modes before release. Only reviewed public copy goes in this directory. Keep local drafts in ignored directories outside the public import paths. Exclude applications, target lists, letters, private notes and local data from the published site.
+
 ## Public website
 
 Default is a quiet overview; full CV retains the text and export. Appearance changes are client-side and preserve the same facts. Telegram follows Email in the contact row. Hugging Face links to `https://huggingface.co/VVladTech` in the Intro, resume and print document. Public content, rendered pages, print and exports omit the mobile phone number; the local HH archive is unchanged. The Intro return link is always available in the resume navigation and print toolbar. Navigation uses filled directional markers, hidden from accessible labels. Layouts wrap on narrow screens; larger charts scroll inside their own region.

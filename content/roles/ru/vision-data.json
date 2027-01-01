@@ -1,0 +1,32 @@
+{
+  "title": "CV Engineer · Компьютерное зрение и мультимодальные данные",
+  "filename": "Vladislav_Vasilenko_CV_Multimodal_Data.pdf",
+  "summary": "cv-intro",
+  "skills": {
+    "Данные": "Python, asyncio, NumPy, Pandas, SQLite, валидация и дедупликация",
+    "CV и VLM": "PyTorch, MLX, Transformers, CLIP, VAE, DiT, обработка изображений",
+    "Эксперименты": "SFT, Flow Matching, абляции, проверка воспроизводимости, pytest"
+  },
+  "highlightTitle": "Подготовка данных и проверка моделей · с декабря 2025",
+  "highlights": "cv-focus",
+  "extraLinks": [
+    {
+      "label": "Проверка токенизации",
+      "url": "https://github.com/vladislav-vasilenko/kandinsky6-mlx/blob/main/reports/11-text-encoders.json"
+    }
+  ],
+  "recent": [
+    "severstal-cv",
+    "mts-cv"
+  ],
+  "earlier": [
+    "recharge",
+    "b2b",
+    "bortnik-cv",
+    "atominvest"
+  ],
+  "projects": [
+    "cv-vision",
+    "cv-image"
+  ]
+}

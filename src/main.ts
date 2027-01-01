@@ -13,11 +13,13 @@ import {portfolioLanguage} from './features/locale';
 import {watchIntroPower} from './features/introPower';
 import {renderPrintResume} from './features/printResume';
 import {printRole, roleResume, renderRoleResume} from './features/roleResume';
+import {addRolePicker} from './features/roleMenu';
+import {specializedResume} from './features/publicRoles';
 import {printResumeURL} from './features/resumeLinks';
 
 const query=new URLSearchParams(location.search);
-const role=printRole(query);
-const language:Lang=role?'en':portfolioLanguage(location.href,navigator.languages);
+const role=printRole(query) ?? specializedResume(query);
+const language:Lang=role?(role.lang ?? 'en'):portfolioLanguage(location.href,navigator.languages);
 let focus=query.get('tech')||'all';
 let style=presentationStyle(query.get('style'));
 let snapshot:HHSnapshot|null=null;
@@ -51,6 +53,8 @@ function renderPage():void{
   const tailored=role && roleResume(role,cv);
   if(tailored)document.title=tailored.name+' — '+tailored.title;
   root.innerHTML=tailored?renderRoleResume(tailored):renderPrintResume(cv,language,pageSnapshot);
+  const toolbar=root.querySelector('.print-toolbar');
+  if(toolbar && (!tailored || tailored.lang==='ru'))addRolePicker(toolbar,language,query.get('role'));
   const printButton=root.querySelector<HTMLButtonElement>('[data-print-document]')!;
   const pdfButton=root.querySelector<HTMLButtonElement>('[data-download-resume]')!;
   const status=root.querySelector<HTMLElement>('[data-pdf-status]')!;

@@ -1,0 +1,36 @@
+{
+  "title": "Senior LLM Engineer · AI-агенты и RAG",
+  "filename": "Vladislav_Vasilenko_LLM_Agents.pdf",
+  "summary": "llm-intro",
+  "skills": {
+    "Сервисы": "Python, FastAPI, Pydantic, Docker, SSE, WebRTC",
+    "Агенты": "OpenAI Agents SDK, LangChain, LangGraph, MCP, Graph-RAG",
+    "Модели": "PyTorch, Llama 3, SFT, vLLM, SGLang, Whisper"
+  },
+  "highlightTitle": "Собственные продукты · с декабря 2025",
+  "highlights": "llm-focus",
+  "extraLinks": [
+    {
+      "label": "TalkyBuddy",
+      "url": "https://banibot.ru/talkybuddy"
+    },
+    {
+      "label": "BaniBaniBot",
+      "url": "https://t.me/banibanibot"
+    }
+  ],
+  "recent": [
+    "severstal-llm",
+    "mts-llm"
+  ],
+  "earlier": [
+    "recharge",
+    "b2b",
+    "bortnik",
+    "atominvest"
+  ],
+  "projects": [
+    "inference",
+    "transformer"
+  ]
+}
